@@ -9,7 +9,6 @@ PACK = Path(__file__).resolve().parent.parent
 CONFIG = PACK / "sgconfig.yml"
 AST_GREP_MISSING = ("ast-grep is not on PATH. Install it with `uv tool install ast-grep-cli==0.51.1` "
                     "or `pip install ast-grep-cli==0.51.1`, then rerun the tests.")
-GIT_MISSING = "git is not on PATH. Install Git and add its folder to PATH, then rerun the tests."
 
 
 def tool(name, missing):

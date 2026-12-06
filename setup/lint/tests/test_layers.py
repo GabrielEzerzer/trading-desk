@@ -2,7 +2,7 @@
 import unittest
 from pathlib import Path
 
-from test_rules import scan_matches
+from test_rules import scan_matches, setUpModule
 
 
 def layer_hits(files):
