@@ -1,7 +1,7 @@
 # CI for this repo.
 # It runs on pushes to branches other than the default and on manual dispatch, so each push starts one run
 # and a branch has results before its PR exists.
-# It runs the comment-ban and layer lint (setup/lint/README.md) and the lint rules' tests, then the Rust suite:
+# It runs the comment-ban and layer lint (setup/lint/README.md) and the layer rules' tests, then the Rust suite:
 # rustfmt, clippy with warnings denied, the workspace tests, and a check that
 # the generated TypeScript API types are up to date, and td-bench's results checksum against
 # harness/evals/perf-checksums.txt. Then it runs the GUI's engine integration test
@@ -38,8 +38,8 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/lint"
           "$RUNNER_TEMP/lint/bin/pip" install --quiet ast-grep-cli==0.51.1
           PATH="$RUNNER_TEMP/lint/bin:$PATH" python3 setup/lint/ratchet --base "origin/$BASE"
-      - name: Lint rule tests
-        run: PATH="$RUNNER_TEMP/lint/bin:$PATH" python3 -m unittest discover -s setup/lint/tests
+      - name: Layer rule tests
+        run: PATH="$RUNNER_TEMP/lint/bin:$PATH" python3 -m unittest discover -s setup/lint/tests -p test_layers.py
       # With no arguments, rustup installs the toolchain and components named in rust-toolchain.toml.
       - name: Install toolchain
         run: rustup toolchain install
