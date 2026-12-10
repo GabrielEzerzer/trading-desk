@@ -10,7 +10,6 @@ const TOP_LEVEL_FOLDERS: &[&str] = &[
 
 const TOP_LEVEL_FILES: &[&str] = &[
     ".gitignore",
-    ".lint-baseline.json",
     "CLAUDE.md",
     "Cargo.lock",
     "Cargo.toml",
