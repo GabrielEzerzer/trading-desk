@@ -1,13 +1,21 @@
 # Tests for trading-desk-layers.yml: each import and directory rule fires on a bad sample and not on a good one.
+import importlib.util
+import shutil
 import unittest
+from importlib.machinery import SourceFileLoader
 from pathlib import Path
 
-from test_rules import scan_matches
+RATCHET = Path(__file__).resolve().parent.parent / "ratchet"
+loader = SourceFileLoader("ratchet", str(RATCHET))
+ratchet = importlib.util.module_from_spec(importlib.util.spec_from_loader("ratchet", loader))
+loader.exec_module(ratchet)
+AST_GREP = shutil.which("ast-grep")
 
 
 def layer_hits(files):
-    return {(m["file"].replace("\\", "/").removeprefix("./"), m["ruleId"])
-            for m in scan_matches(files) if m["ruleId"].startswith("layers-")}
+    found = ratchet.rule_findings(AST_GREP, {path: (text, set(range(1, text.count("\n") + 2)))
+                                             for path, text in files.items()})
+    return {(path, finding.split(":", 1)[0]) for path, _, finding in found if finding.startswith("layers-")}
 
 
 NODE_AND_ELECTRON = ["fs", "path", "os", "child_process", "http", "https", "net", "crypto", "url", "worker_threads",
@@ -78,6 +86,7 @@ CASES = [
 ]
 
 
+@unittest.skipUnless(AST_GREP, "ast-grep is not on PATH")
 class Layers(unittest.TestCase):
     def test_each_bad_sample_fires_its_rule(self):
         for rule, path, bad, _ in CASES:
