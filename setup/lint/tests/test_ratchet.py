@@ -1,21 +1,28 @@
 # Tests for the ratchet: comments per language, a repo's own ast-grep rules, and runs on real git history.
 import contextlib
-import importlib.util
 import io
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
 from unittest import mock
 
 RATCHET = Path(__file__).resolve().parent.parent / "ratchet"
-loader = SourceFileLoader("ratchet", str(RATCHET))
-ratchet = importlib.util.module_from_spec(importlib.util.spec_from_loader("ratchet", loader))
-loader.exec_module(ratchet)
+
+
+def load(path, name="ratchet"):
+    module = types.ModuleType(name)
+    module.__file__ = str(path)
+    SourceFileLoader(name, str(path)).exec_module(module)
+    return module
+
+
+ratchet = load(RATCHET)
 IDENTITY = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
             "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid"}
 
@@ -148,13 +155,6 @@ rule:
         regex: '\\blimit\\b'
 """
 ADDED_IMPORT = "core/c.py:2: core-imports-no-tools: core must not import tools"
-
-
-def load(path):
-    source = SourceFileLoader("ratchet_copy", str(path))
-    module = importlib.util.module_from_spec(importlib.util.spec_from_loader("ratchet_copy", source))
-    source.exec_module(module)
-    return module
 
 
 class RepoRules(unittest.TestCase):
