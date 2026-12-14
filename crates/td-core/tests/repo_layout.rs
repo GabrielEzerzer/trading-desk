@@ -5,7 +5,7 @@ use std::path::Path;
 use std::process::Command;
 
 const TOP_LEVEL_FOLDERS: &[&str] = &[
-    ".github", "assets", "crates", "gui", "harness", "mock", "setup",
+    ".github", "assets", "crates", "docs", "gui", "harness", "mock", "setup",
 ];
 
 const TOP_LEVEL_FILES: &[&str] = &[

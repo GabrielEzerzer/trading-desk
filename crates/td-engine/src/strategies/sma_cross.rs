@@ -9,7 +9,7 @@
 //! Parts 2 and 3 are built with the engine's constructors (`TestPlan::new` and the like) and
 //! `Default`s, and set an optional field with struct update syntax, as `out_of_sample` is set
 //! below. A field the engine adds later with a default then leaves this file, and its code hash,
-//! as they are (README, "Writing a strategy").
+//! as they are (`docs/writing-a-strategy.md`).
 //!
 //! To add a strategy, copy this file and edit it. In `src/strategies/private/` it is found on its
 //! own; here, as an example, it also needs `pub mod` in `mod.rs` and a line in the registry.
