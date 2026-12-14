@@ -6,6 +6,8 @@ A desktop app for testing trading strategies: backtest a strategy on historical 
 
 ![Choosing SMA cross in Strategy Lab, starting the run and watching it go through its steps until the result appears](assets/lab-run.gif)
 
+The recording shows the data-loading wait at double speed.
+
 It covers crypto spot and perpetuals on Binance and Bybit, FX history from OANDA, and daily US stocks and ETFs from Alpaca.
 
 ## Install
@@ -22,9 +24,11 @@ pnpm dev      # builds the engine and opens the app; the first build takes a few
 
 ## Quickstart
 
-1. Open Strategy Lab and choose **SMA cross**, the example strategy.
+1. Open Strategy Lab and choose **SMA cross**, one of the example strategies.
 2. Run it. A run downloads any history it is missing before it starts.
 3. Open **Trading** to watch a live chart and paper-trade the same strategy.
+
+![Trading showing the live one-minute BTCUSDT chart on Binance spot with the last few hours of history, a running Manual paper session, and the paper order panel with a 0.01 BTC market order ready to send](assets/trading.png)
 
 History can also be downloaded ahead of time from the command line:
 
@@ -42,7 +46,7 @@ cargo run --release -p td-data -- download --venue binance --kind spot --symbol 
 
 - Backtesting and paper trading only. The app never sends an order. The `td-live` command sends orders only to a venue's demo-trading environment, and that is fixed in code.
 - Backtests fill orders from bars, not from an order book.
-- US stocks run on daily bars and have no paper or live sessions.
+- FX and US stocks (daily bars) are history only: no live chart, paper or live sessions.
 - A personal project that changes often. Nothing in it is financial advice.
 
 ## Docs
